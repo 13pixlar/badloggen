@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { WeatherIcon } from "@/components/weather-icon";
 import { t } from "@/lib/i18n";
+import { formatWindSpeed } from "@/lib/utils";
 import type { Dip } from "@/lib/api/client";
 
 interface DipDetailCardProps {
@@ -78,7 +79,7 @@ export function DipDetailCard({ dip, onClose }: DipDetailCardProps) {
           {dip.windSpeed != null && (
             <span className="flex items-center gap-1">
               <Wind className="h-4 w-4" />
-              {dip.windSpeed} m/s
+              {formatWindSpeed(dip.windSpeed)} m/s
             </span>
           )}
         </div>

@@ -8,13 +8,13 @@ import { DipForm } from "@/components/dip-form";
 import { DipSuccessScreen } from "@/components/dip-success-screen";
 import { t } from "@/lib/i18n";
 import { api, type Dip } from "@/lib/api/client";
-import { getRandomSuccessMessage } from "@/lib/success-messages";
+import { getSuccessMessage } from "@/lib/success-messages";
 
 export function LogDipPage() {
   const [persons, setPersons] = useState<Awaited<ReturnType<typeof api.persons.list>>>([]);
   const [loading, setLoading] = useState(true);
   const [savedDip, setSavedDip] = useState<Dip | null>(null);
-  const [successMessage, setSuccessMessage] = useState(getRandomSuccessMessage());
+  const [successMessage, setSuccessMessage] = useState(getSuccessMessage());
 
   useEffect(() => {
     api.persons
@@ -24,7 +24,9 @@ export function LogDipPage() {
   }, []);
 
   const handleSuccess = (dip: Dip) => {
-    setSuccessMessage(getRandomSuccessMessage());
+    setSuccessMessage(
+      getSuccessMessage({ waterTemp: dip.waterTemp, airTemp: dip.airTemp })
+    );
     setSavedDip(dip);
   };
 
