@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { WeatherIcon } from "@/components/weather-icon";
 import { ImageLightbox } from "@/components/image-lightbox";
 import { t } from "@/lib/i18n";
+import { formatWindSpeed } from "@/lib/utils";
 import { api } from "@/lib/api/client";
 
 export function HistoryPage() {
@@ -163,7 +164,7 @@ export function HistoryPage() {
                   {dip.windSpeed != null && (
                     <span className="flex items-center gap-1">
                       <Wind className="h-4 w-4" />
-                      {dip.windSpeed} m/s
+                      {formatWindSpeed(dip.windSpeed)} m/s
                     </span>
                   )}
                 </div>

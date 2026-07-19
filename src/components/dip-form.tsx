@@ -22,6 +22,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { t } from "@/lib/i18n";
 import { api, type Dip, type LocationSuggestion } from "@/lib/api/client";
 import { processImageFiles, MAX_IMAGES } from "@/lib/images";
+import { formatWindSpeed } from "@/lib/utils";
 import { WeatherIcon } from "@/components/weather-icon";
 import dynamic from "next/dynamic";
 
@@ -73,7 +74,7 @@ export function DipForm({ mode, initialDip, onSuccess, onCancel }: DipFormProps)
         setAirTemp(data.weather.airTemp.toString());
         setWeatherDescription(data.weather.description);
         setWeatherIcon(data.weather.icon);
-        setWindSpeed(data.weather.windSpeed.toString());
+        setWindSpeed(formatWindSpeed(data.weather.windSpeed));
       }
       if (data.waterTemp != null) {
         setWaterTemp(data.waterTemp.toString());

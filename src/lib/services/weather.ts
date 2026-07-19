@@ -271,6 +271,7 @@ export async function fetchWeather(
     latitude: lat.toString(),
     longitude: lon.toString(),
     current: "temperature_2m,weather_code,wind_speed_10m",
+    windspeed_unit: "ms",
     timezone: "Europe/Stockholm",
   });
 
@@ -289,8 +290,12 @@ export async function fetchWeather(
     airTemp: current.temperature_2m,
     description: weather.description,
     icon: weather.icon,
-    windSpeed: current.wind_speed_10m,
+    windSpeed: roundWindSpeed(current.wind_speed_10m),
   };
+}
+
+function roundWindSpeed(speed: number): number {
+  return Math.round(speed * 10) / 10;
 }
 
 function parseWeatherFromHourly(
@@ -318,7 +323,7 @@ function parseWeatherFromHourly(
     airTemp: hourly.temperature_2m[bestIdx],
     description: weather.description,
     icon: weather.icon,
-    windSpeed: hourly.wind_speed_10m[bestIdx],
+    windSpeed: roundWindSpeed(hourly.wind_speed_10m[bestIdx]),
   };
 }
 
@@ -352,6 +357,7 @@ export async function fetchWeatherAtTime(
     start_date: formattedDate,
     end_date: formattedDate,
     hourly: "temperature_2m,weather_code,wind_speed_10m",
+    windspeed_unit: "ms",
     timezone: "Europe/Stockholm",
   });
 
